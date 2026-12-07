@@ -4,7 +4,8 @@
   "private": true,
   "description": "Glow & Bloom full-stack storefront and admin panel",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "echo Build step skipped - static frontend and Express API"
   },
   "engines": {
     "node": ">=20"
