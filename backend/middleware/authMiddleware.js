@@ -1,7 +1,9 @@
-const { supabaseAnon, supabaseAdmin } = require('../config/supabase');
+const { createClient } = require('@supabase/supabase-js');
+const { supabaseAnon } = require('../config/supabase');
 
 /**
- * Verifies Supabase JWT and ensures user is admin.
+ * Verifies Supabase JWT and checks the user's own admin profile.
+ * The user's JWT is used for the profile query so RLS auth.uid() = id applies.
  */
 async function requireAdmin(req, res, next) {
   try {
@@ -14,13 +16,23 @@ async function requireAdmin(req, res, next) {
       return res.status(401).json({ error: 'Invalid or expired token' });
     }
 
-    const { data: profile, error: profErr } = await supabaseAdmin
+    const userClient = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY, {
+      global: { headers: { Authorization: `Bearer ${token}` } },
+      auth: { autoRefreshToken: false, persistSession: false }
+    });
+
+    const { data: profile, error: profErr } = await userClient
       .from('profiles')
       .select('id, email, role')
       .eq('id', userData.user.id)
       .maybeSingle();
 
-    if (profErr || !profile || profile.role !== 'admin') {
+    if (profErr) {
+      console.error('Admin middleware profile lookup failed:', profErr.message);
+      return res.status(500).json({ error: 'Could not verify admin profile' });
+    }
+
+    if (!profile || profile.role !== 'admin') {
       return res.status(403).json({ error: 'Admin access required' });
     }
 
