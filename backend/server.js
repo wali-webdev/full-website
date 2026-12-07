@@ -14,6 +14,8 @@ const newsletterRoutes = require("./routes/newsletterRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
 const app = express();
+// Trust the single proxy in front of this Vercel deployment for rate-limit IP detection.
+app.set("trust proxy", 1);
 const frontendDirectory = path.resolve(__dirname, "../frontend");
 const adminDirectory = path.resolve(__dirname, "../admin");
 
