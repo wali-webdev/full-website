@@ -78,7 +78,7 @@ function formatPrice(amount, currency = 'PKR') {
 
 function renderSidebar(active) {
   const nav = [
-    { href: 'dashboard.html',  label: 'Dashboard',  icon: '▤' },
+    { href: 'index.html',      label: 'Dashboard',  icon: '▤' },
     { href: 'products.html',   label: 'Products',   icon: '❖' },
     { href: 'categories.html', label: 'Categories', icon: '◈' },
     { href: 'orders.html',     label: 'Orders',     icon: '🛍' },
