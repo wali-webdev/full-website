@@ -3,8 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "Glow & Bloom full-stack storefront and admin panel",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",
     "cors": "^2.8.5",
