@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — Glow &amp; Bloom Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="sidebarSlot"></div>
+    <main class="main">
+      <div class="main-header">
+        <div><h1>Products</h1><div class="sub">Manage your product catalogue</div></div>
+        <button class="btn btn-primary" onclick="openProductModal()">+ Add Product</button>
+      </div>
+
+      <div class="table-wrap" id="productsWrap">
+        <p style="padding:20px;">Loading...</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="modal-bg">
+    <div class="modal">
+      <button class="modal-close" onclick="closeProductModal()">×</button>
+      <h2 id="modalTitle">Add Product</h2>
+      <form id="productForm">
+        <input type="hidden" id="productId" />
+        <div class="form-group">
+          <label>Product Name *</label>
+          <input class="form-control" id="pName" required />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea class="form-control" id="pDesc"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Features</label>
+          <textarea class="form-control" id="pFeatures" placeholder="One feature per line"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Usage Instructions</label>
+          <textarea class="form-control" id="pUsage"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price *</label>
+            <input class="form-control" type="number" step="0.01" min="0" id="pPrice" required />
+          </div>
+          <div class="form-group">
+            <label>Currency *</label>
+            <select class="form-control" id="pCurrency">
+              <option value="PKR">PKR</option>
+              <option value="USD">USD</option>
+              <option value="SAR">SAR</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Stock</label>
+            <input class="form-control" type="number" min="0" id="pStock" value="0" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select class="form-control" id="pCategory"><option value="">— None —</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label><input type="checkbox" id="pPublished" checked /> Published</label>
+          </div>
+          <div class="form-group">
+            <label><input type="checkbox" id="pFeatured" /> Featured</label>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="saveProductBtn">Save Product</button>
+      </form>
+
+      <div id="imagesSection" style="display:none;margin-top:24px;padding-top:24px;border-top:1px solid var(--line);">
+        <h3 style="font-size:1rem;margin-bottom:12px;">Product Images</h3>
+        <div id="imagesList" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;"></div>
+        <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+        <button class="btn btn-outline btn-block" type="button" onclick="document.getElementById('imageInput').click()">
+          + Upload Image (JPG/PNG/WebP · max 5MB)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

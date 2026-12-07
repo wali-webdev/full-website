@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glow &amp; Bloom — Premium Skincare &amp; Beauty</title>
+  <meta name="description" content="Discover premium skincare and beauty essentials crafted for radiant, healthy skin. Shop face creams, body care, serums and more at Glow & Bloom." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">Glow &amp; <span>Bloom</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="track-order.html">Track Order</a></li>
+    </ul>
+    <div class="nav-icons">
+      <a href="cart.html" class="nav-icon" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="hamburger" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="fade-up">
+      <span class="hero-eyebrow">Skincare · Beauty · Wellness</span>
+      <h1>Radiant skin, <em>naturally</em>.</h1>
+      <p>Thoughtfully formulated skincare and beauty essentials for every ritual. Clean ingredients, visible results, made for you.</p>
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-primary">Shop Collection</a>
+        <a href="about.html" class="btn btn-outline">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-image fade-up d1">
+      <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80" alt="Glow & Bloom skincare" onerror="this.onerror=null;this.src='images/placeholder.svg'" />
+      <div class="hero-badge">
+        <strong>100% Authentic</strong>
+        Cruelty-free products
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FEATURED PRODUCTS ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head animate-on-scroll">
+      <span class="eyebrow">Handpicked for you</span>
+      <h2>Featured Products</h2>
+      <p>Our most-loved skincare essentials — tested and loved by thousands.</p>
+    </div>
+    <div class="product-grid" id="featuredGrid">
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+      <div class="skeleton skeleton-card"></div>
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="products.html" class="btn btn-outline">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CATEGORIES ==================== -->
+<section class="section" style="background:var(--pink-50);">
+  <div class="container">
+    <div class="section-head animate-on-scroll">
+      <span class="eyebrow">Shop by category</span>
+      <h2>Find Your Ritual</h2>
+    </div>
+    <div class="category-grid" id="categoryGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== WHY US ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head animate-on-scroll">
+      <span class="eyebrow">Why Glow &amp; Bloom</span>
+      <h2>Skin-first, always</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card animate-on-scroll">
+        <div class="why-icon">✦</div>
+        <h3>Clean Ingredients</h3>
+        <p>Dermatologist-tested formulas with ethically sourced, skin-loving ingredients.</p>
+      </div>
+      <div class="why-card animate-on-scroll">
+        <div class="why-icon">♥</div>
+        <h3>Cruelty-Free</h3>
+        <p>Never tested on animals. Kind to your skin and the world around you.</p>
+      </div>
+      <div class="why-card animate-on-scroll">
+        <div class="why-icon">✓</div>
+        <h3>100% Authentic</h3>
+        <p>Every product is sourced directly from trusted global brands.</p>
+      </div>
+      <div class="why-card animate-on-scroll">
+        <div class="why-icon">🚚</div>
+        <h3>Fast Delivery</h3>
+        <p>Nationwide delivery with secure packaging and easy order tracking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== REVIEWS ==================== -->
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-head animate-on-scroll">
+      <span class="eyebrow">Real results</span>
+      <h2>Loved by customers</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card animate-on-scroll">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"My skin has never felt this soft. The Vitamin C cream completely changed my routine."</p>
+        <div class="review-author"><strong>Ayesha K.</strong>Verified Buyer</div>
+      </div>
+      <div class="review-card animate-on-scroll">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Fast delivery and beautifully packaged. The serum absorbs so well and smells divine."</p>
+        <div class="review-author"><strong>Fatima R.</strong>Verified Buyer</div>
+      </div>
+      <div class="review-card animate-on-scroll">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I've repurchased three times already. Genuine products and excellent customer service."</p>
+        <div class="review-author"><strong>Sana M.</strong>Verified Buyer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEWSLETTER ==================== -->
+<section class="section-sm">
+  <div class="container">
+    <div class="newsletter animate-on-scroll">
+      <h2>Join our glow list</h2>
+      <p>Join our mailing list for store news and offers.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" name="email" placeholder="your@email.com" autocomplete="email" maxlength="254" required />
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="brand">Glow &amp; <span>Bloom</span></span>
+        <p>Premium skincare and beauty essentials, crafted for radiant skin and confident days.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul class="footer-links">
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="products.html">Featured</a></li>
+          <li><a href="track-order.html">Track Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul class="footer-links">
+          <li><a href="#" data-wa>WhatsApp</a></li>
+          <li><a href="contact.html">Contact Form</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Glow &amp; Bloom. All rights reserved.</span>
+      <span>Made with ♥ for glowing skin</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.getElementById('newsletterForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    try {
+      await apiFetch('/api/newsletter', {
+        method: 'POST',
+        body: JSON.stringify({ email: form.elements.email.value.trim() })
+      });
+      toast('Thanks for subscribing!', 'success');
+      form.reset();
+    } catch (error) {
+      toast(error.message || 'Unable to subscribe right now', 'error');
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  // Footer WhatsApp link
+  document.querySelectorAll('[data-wa]').forEach(async (el) => {
+    el.href = await buildWhatsAppLink('Hello Glow & Bloom!');
+    el.target = '_blank';
+    el.rel = 'noopener';
+  });
+
+  // Load featured products
+  (async () => {
+    const grid = document.getElementById('featuredGrid');
+    try {
+      const products = await apiFetch('/api/products?featured=true&limit=4');
+      if (!products.length) {
+        grid.innerHTML = '<div class="empty-state"><h3>No featured products yet</h3><p>Check back soon!</p></div>';
+        return;
+      }
+      grid.innerHTML = products.map(p => {
+        const img = p.product_images?.[0]?.image_url || 'images/placeholder.svg';
+        const cat = p.categories?.name || '';
+        return `
+          <article class="product-card">
+            <a href="product-details.html?id=${encodeURIComponent(p.id)}" class="product-media">
+              <span class="product-tag featured">Featured</span>
+              <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder.svg'" />
+            </a>
+            <div class="product-body">
+              ${cat ? `<div class="product-cat">${esc(cat)}</div>` : ''}
+              <h3 class="product-name">${esc(p.name)}</h3>
+              <div class="product-price">${formatPrice(p.price, p.currency)}</div>
+              <button class="btn btn-primary btn-block" onclick='addToCart(${JSON.stringify(p).replace(/'/g, "&#39;")})'>
+                Add to Cart
+              </button>
+            </div>
+          </article>`;
+      }).join('');
+    } catch (e) {
+      grid.innerHTML = `<div class="empty-state"><h3>Unable to load products</h3><p>${esc(e.message)}</p></div>`;
+    }
+  })();
+
+  // Load categories
+  (async () => {
+    const grid = document.getElementById('categoryGrid');
+    try {
+      const cats = await apiFetch('/api/categories');
+      if (!cats.length) {
+        grid.innerHTML = '<div class="empty-state"><h3>No categories yet</h3></div>';
+        return;
+      }
+      grid.innerHTML = cats.slice(0, 6).map(c => `
+        <a href="products.html?category=${encodeURIComponent(c.id)}" class="category-card">
+          <div>
+            <h3>${esc(c.name)}</h3>
+            <span>Shop Now</span>
+          </div>
+        </a>`).join('');
+    } catch (e) {
+      grid.innerHTML = '';
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Glow &amp; Bloom Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <div id="sidebarSlot"></div>
+    <main class="main">
+      <div class="main-header">
+        <div><h1>Store Settings</h1><div class="sub">Configure your storefront</div></div>
+      </div>
+
+      <form id="settingsForm">
+        <div class="card">
+          <h3>Store Info</h3>
+          <div class="form-group"><label>Store Name</label><input class="form-control" id="sStoreName" /></div>
+          <div class="form-row">
+            <div class="form-group"><label>WhatsApp Number</label><input class="form-control" id="sWhatsapp" placeholder="923XXXXXXXXX" /></div>
+            <div class="form-group"><label>Contact Email</label><input class="form-control" id="sEmail" /></div>
+          </div>
+          <div class="form-group"><label>Contact Phone</label><input class="form-control" id="sPhone" /></div>
+          <div class="form-row">
+            <div class="form-group"><label>Instagram URL</label><input class="form-control" id="sInsta" /></div>
+            <div class="form-group"><label>Facebook URL</label><input class="form-control" id="sFb" /></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Delivery Charges</h3>
+          <div class="form-row">
+            <div class="form-group"><label>PKR</label><input class="form-control" type="number" step="0.01" id="sDeliveryPKR" /></div>
+            <div class="form-group"><label>USD</label><input class="form-control" type="number" step="0.01" id="sDeliveryUSD" /></div>
+          </div>
+          <div class="form-group"><label>SAR</label><input class="form-control" type="number" step="0.01" id="sDeliverySAR" /></div>
+        </div>
+
+        <div class="card">
+          <h3>Bank Transfer Details</h3>
+          <div class="form-group"><label>Bank Name</label><input class="form-control" id="sBankName" /></div>
+          <div class="form-group"><label>Account Title</label><input class="form-control" id="sAccountTitle" /></div>
+          <div class="form-group"><label>Account Number</label><input class="form-control" id="sAccountNumber" /></div>
+          <div class="form-group"><label>IBAN</label><input class="form-control" id="sIBAN" /></div>
+          <div class="form-group"><label>Instructions</label><textarea class="form-control" id="sBankInstructions"></textarea></div>
+        </div>
+
+        <div class="card">
+          <h3>Tracking Pixels</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Meta Pixel ID</label><input class="form-control" id="sMetaId" /></div>
+            <div class="form-group"><label><input type="checkbox" id="sMetaEnabled" /> Enable Meta Pixel</label></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>TikTok Pixel ID</label><input class="form-control" id="sTikTokId" /></div>
+            <div class="form-group"><label><input type="checkbox" id="sTikTokEnabled" /> Enable TikTok Pixel</label></div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit" id="saveSettingsBtn" style="padding:12px 32px;">Save Settings</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

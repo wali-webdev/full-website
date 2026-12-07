@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms &amp; Conditions — Glow &amp; Bloom</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .legal { max-width: 820px; margin: 0 auto; }
+    .legal h2 { font-size: 1.4rem; margin: 36px 0 14px; }
+    .legal p, .legal li { line-height: 1.9; color: var(--ink-soft); margin-bottom: 12px; }
+    .legal ul { padding-left: 22px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">Glow &amp; <span>Bloom</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="legal">
+      <h1>Terms &amp; Conditions</h1>
+      <p style="font-size:0.9rem;color:var(--ink-soft);">Last updated: <span id="year"></span></p>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>By placing an order on Glow &amp; Bloom, you agree to these Terms &amp; Conditions.</p>
+
+      <h2>2. Products &amp; Availability</h2>
+      <p>All products are subject to availability. We reserve the right to limit quantities or cancel orders if a product is unavailable. Prices may change without notice.</p>
+
+      <h2>3. Payment</h2>
+      <p>We accept Cash on Delivery and Manual Bank Transfer. For bank transfers, orders are processed only after we have verified the payment.</p>
+
+      <h2>4. Delivery</h2>
+      <p>Delivery times vary by location. We deliver within Pakistan. Delivery charges are shown at checkout.</p>
+
+      <h2>5. Order Cancellation</h2>
+      <p>Orders can be cancelled before they are shipped. Once shipped, cancellation is not possible.</p>
+
+      <h2>6. Returns &amp; Refunds</h2>
+      <p>For hygiene reasons, opened skincare products cannot be returned. Unopened products may be returned within 3 days of delivery in original condition. Contact us on WhatsApp to arrange a return.</p>
+
+      <h2>7. Authenticity</h2>
+      <p>All our products are 100% authentic and sourced from trusted suppliers.</p>
+
+      <h2>8. Liability</h2>
+      <p>Glow &amp; Bloom is not responsible for allergic reactions. Please check ingredient lists before use and patch-test new products.</p>
+
+      <h2>9. Governing Law</h2>
+      <p>These terms are governed by the laws of Pakistan.</p>
+
+      <h2>10. Contact</h2>
+      <p>For questions about these terms, use our <a href="contact.html" style="color:var(--pink-600);">contact page</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© <span id="year"></span> Glow &amp; Bloom. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

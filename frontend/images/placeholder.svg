@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+  <rect width="640" height="640" fill="#fdf1f3"/>
+  <circle cx="320" cy="270" r="95" fill="#f6dce2"/>
+  <path d="M170 500c20-100 94-150 150-150s130 50 150 150" fill="#edc0cb"/>
+  <text x="320" y="570" text-anchor="middle" fill="#86545f" font-family="sans-serif" font-size="26">Glow &amp; Bloom</text>
+</svg>

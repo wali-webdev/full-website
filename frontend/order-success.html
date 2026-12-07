@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — Glow &amp; Bloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .success-card { max-width: 640px; margin: 0 auto; background: var(--white); padding: 48px; border-radius: var(--radius-lg); box-shadow: var(--shadow); text-align: center; }
+    .success-icon { width: 80px; height: 80px; border-radius: 50%; background: var(--pink-100); color: var(--pink-500); display: grid; place-items: center; margin: 0 auto 24px; font-size: 2rem; }
+    .order-box { background: var(--pink-50); border-radius: var(--radius); padding: 24px; margin-top: 28px; text-align: left; }
+    .order-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.92rem; }
+    .order-row strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">Glow &amp; <span>Bloom</span></a>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h1 style="font-size:2rem;">Thank you for your order!</h1>
+      <p style="margin-top:14px;">We've received your order and will begin processing it shortly.</p>
+
+      <div class="order-box" id="orderBox"></div>
+      <p id="receiptStatus" role="status" aria-live="polite"></p>
+
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap;">
+        <a href="track-order.html" class="btn btn-outline">Track Order</a>
+        <a href="products.html" class="btn btn-primary">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© <span id="year"></span> Glow &amp; Bloom. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const box = document.getElementById('orderBox');
+  const raw = localStorage.getItem('gb_last_order');
+  if (!raw) {
+    box.innerHTML = '<p>No recent order found.</p>';
+  } else {
+    let o;
+    try {
+      o = JSON.parse(raw);
+    } catch {
+      localStorage.removeItem('gb_last_order');
+      box.innerHTML = '<p>Order details could not be loaded. Please use Track Order or contact us.</p>';
+    }
+    if (o) {
+      const paymentLabel = o.payment_method === 'cod' ? 'Cash on Delivery' : 'Bank Transfer';
+      const payStatus = String(o.payment_status || '').replace(/_/g,' ');
+      let totals = '';
+      if (Number(o.total_pkr) > 0) totals += `<div class="order-row"><span>Total (PKR)</span><strong>${formatPrice(o.total_pkr,'PKR')}</strong></div>`;
+      if (Number(o.total_usd) > 0) totals += `<div class="order-row"><span>Total (USD)</span><strong>${formatPrice(o.total_usd,'USD')}</strong></div>`;
+      if (Number(o.total_sar) > 0) totals += `<div class="order-row"><span>Total (SAR)</span><strong>${formatPrice(o.total_sar,'SAR')}</strong></div>`;
+
+      const receiptRetry = o.receipt_upload_pending ? `
+        <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px;">
+          <strong>Receipt upload needs attention</strong>
+          <p style="margin:8px 0;">Your order was created, but the receipt could not be uploaded. Try again below. ${esc(o.receipt_upload_error || '')}</p>
+          <form id="receiptRetryForm">
+            <label for="receiptRetryInput">Payment receipt (JPG, PNG, or WebP; max 5 MB)</label>
+            <input id="receiptRetryInput" type="file" accept="image/jpeg,image/png,image/webp" required />
+            <button class="btn btn-primary" type="submit" style="margin-top:12px;">Upload receipt</button>
+          </form>
+        </div>` : '';
+
+      box.innerHTML = `
+        <div class="order-row"><span>Order Number</span><strong>${esc(o.order_number)}</strong></div>
+        <div class="order-row"><span>Customer</span><strong>${esc(o.customer?.name || '')}</strong></div>
+        <div class="order-row"><span>Phone</span><strong>${esc(o.customer?.phone || '')}</strong></div>
+        <div class="order-row"><span>Payment Method</span><strong>${esc(paymentLabel)}</strong></div>
+        <div class="order-row"><span>Payment Status</span><strong style="text-transform:capitalize;">${esc(payStatus)}</strong></div>
+        ${totals}
+        <div class="order-row" style="border-top:1px solid var(--line);margin-top:8px;padding-top:14px;"><span>Order Status</span><strong style="text-transform:capitalize;">${esc(o.order_status)}</strong></div>
+        ${receiptRetry}
+      `;
+
+      const retryForm = document.getElementById('receiptRetryForm');
+      if (retryForm) {
+        retryForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const input = document.getElementById('receiptRetryInput');
+          const file = input.files[0];
+          const button = retryForm.querySelector('button[type="submit"]');
+          const status = document.getElementById('receiptStatus');
+          if (!file || file.size > 5 * 1024 * 1024 || !['image/jpeg','image/png','image/webp'].includes(file.type)) {
+            status.textContent = 'Choose a JPG, PNG, or WebP image smaller than 5 MB.';
+            return;
+          }
+
+          button.disabled = true;
+          status.textContent = 'Uploading receipt…';
+          const formData = new FormData();
+          formData.append('receipt', file);
+          if (o.transaction_id) formData.append('transaction_id', o.transaction_id);
+          try {
+            await apiUpload(`/api/payments/${encodeURIComponent(o.id)}/upload`, formData);
+            o.receipt_upload_pending = false;
+            delete o.receipt_upload_error;
+            localStorage.setItem('gb_last_order', JSON.stringify(o));
+            retryForm.remove();
+            status.textContent = 'Receipt uploaded. It is awaiting payment verification.';
+          } catch (error) {
+            status.textContent = error.message || 'Receipt upload failed. Please try again.';
+            button.disabled = false;
+          }
+        });
+      }
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Glow &amp; Bloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .checkout-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+    .checkout-card { background: var(--white); padding: 32px; border-radius: var(--radius); border: 1px solid var(--line); margin-bottom: 24px; }
+    .checkout-card h3 { margin-bottom: 22px; font-size: 1.3rem; }
+    .pay-method { display: flex; gap: 14px; padding: 16px; border: 1.5px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; cursor: pointer; transition: var(--transition); }
+    .pay-method:hover { border-color: var(--pink-300); }
+    .pay-method.active { border-color: var(--pink-500); background: var(--pink-50); }
+    .bank-details { background: var(--pink-50); padding: 20px; border-radius: var(--radius-sm); margin: 16px 0; font-size: 0.9rem; }
+    .bank-details strong { display: block; margin-bottom: 4px; color: var(--ink); }
+    .upload-box { border: 2px dashed var(--pink-200); border-radius: var(--radius); padding: 28px; text-align: center; background: var(--pink-50); cursor: pointer; }
+    .upload-box input { display: none; }
+    .summary-sticky { position: sticky; top: 100px; background: var(--white); padding: 28px; border-radius: var(--radius); border: 1px solid var(--line); }
+    @media (max-width: 900px) { .checkout-layout { grid-template-columns: 1fr; } .summary-sticky { position: static; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">Glow &amp; <span>Bloom</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="cart.html">Cart</a></li>
+    </ul>
+    <div class="nav-icons">
+      <a href="cart.html" class="nav-icon" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="section-sm" style="background:linear-gradient(180deg,var(--pink-50),var(--cream));">
+  <div class="container" style="text-align:center;">
+    <h1>Checkout</h1>
+    <p>Complete your order details below.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <form id="checkoutForm" novalidate>
+      <div class="checkout-layout">
+
+        <div>
+          <!-- Shipping -->
+          <div class="checkout-card">
+            <h3>Delivery Information</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input class="form-control" name="name" required />
+              </div>
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input class="form-control" name="phone" placeholder="03XXXXXXXXX" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>City *</label>
+                <input class="form-control" name="city" required />
+              </div>
+              <div class="form-group">
+                <label>Area / Locality *</label>
+                <input class="form-control" name="area" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Complete Delivery Address *</label>
+              <textarea class="form-control" name="address" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Delivery Instructions (optional)</label>
+              <input class="form-control" name="instructions" placeholder="e.g., Call before delivery" />
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div class="checkout-card">
+            <h3>Payment Method</h3>
+            <div class="pay-method active" data-method="cod">
+              <div>
+                <strong>Cash on Delivery</strong>
+                <p style="font-size:0.88rem;margin-top:4px;">Pay when your order arrives.</p>
+              </div>
+            </div>
+            <div class="pay-method" data-method="bank_transfer">
+              <div>
+                <strong>Bank Transfer</strong>
+                <p style="font-size:0.88rem;margin-top:4px;">Transfer to our bank account and upload receipt.</p>
+              </div>
+            </div>
+
+            <div id="bankDetails" class="bank-details" style="display:none;">
+              <div id="bankInfo"><div class="spinner"></div></div>
+              <div style="margin-top:16px;" id="uploadSection">
+                <label style="font-weight:600;display:block;margin-bottom:10px;">Upload Payment Receipt *</label>
+                <label class="upload-box" for="receiptInput">
+                  <input type="file" id="receiptInput" accept="image/jpeg,image/png,image/webp" />
+                  <div id="uploadText">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--pink-500)" stroke-width="2" style="margin-bottom:8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <p><strong>Click to upload</strong> (JPG / PNG / WebP · max 5 MB)</p>
+                  </div>
+                </label>
+                <div class="form-group" style="margin-top:14px;">
+                  <label>Transaction ID (optional)</label>
+                  <input class="form-control" id="txnId" placeholder="e.g., TXN123456" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary-sticky">
+          <h3 style="margin-bottom:20px;">Order Summary</h3>
+          <div id="summaryItems"></div>
+          <div id="summaryTotals"></div>
+          <button class="btn btn-primary btn-block" type="submit" id="placeOrderBtn" style="margin-top:24px;">
+            Place Order
+          </button>
+          <p style="font-size:0.8rem;color:var(--ink-soft);margin-top:14px;text-align:center;">
+            By placing this order, you agree to our <a href="terms.html" style="color:var(--pink-600);">Terms</a>.
+          </p>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

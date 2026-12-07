@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Glow &amp; Bloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">Glow &amp; <span>Bloom</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="track-order.html">Track Order</a></li>
+    </ul>
+    <div class="nav-icons">
+      <a href="cart.html" class="nav-icon" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="hamburger" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="section-sm" style="background:linear-gradient(180deg,var(--pink-50),var(--cream));">
+  <div class="container" style="text-align:center;">
+    <span style="font-size:0.8rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--pink-600);">Our Story</span>
+    <h1 style="margin-top:10px;">About Glow &amp; Bloom</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:820px;">
+    <p style="font-size:1.1rem;line-height:1.9;margin-bottom:20px;">
+      Glow &amp; Bloom was born from a simple belief — that skincare should feel like a small luxury in your day, not a complicated routine.
+    </p>
+    <p style="line-height:1.9;margin-bottom:20px;">
+      We curate premium skincare and beauty essentials that are effective, honest, and kind to your skin. Every product in our collection is hand-selected with intention — chosen for its ingredients, its results, and the ritual it creates.
+    </p>
+    <p style="line-height:1.9;margin-bottom:20px;">
+      We partner only with trusted brands and suppliers. No fakes, no shortcuts. Just authentic formulas that do what they promise.
+    </p>
+    <p style="line-height:1.9;">
+      Whether you're building your first routine or refining a lifelong practice, Glow &amp; Bloom is here to help you glow — softly, beautifully, authentically.
+    </p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--pink-50);">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What we stand for</span>
+      <h2>Our Values</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">✦</div>
+        <h3>Authenticity</h3>
+        <p>100% genuine products, sourced directly from trusted brands.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">♥</div>
+        <h3>Cruelty-Free</h3>
+        <p>Kind to your skin and kind to animals — always.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">✓</div>
+        <h3>Transparency</h3>
+        <p>Honest ingredients. Honest pricing. No hidden surprises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© <span id="year"></span> Glow &amp; Bloom. All rights reserved.</span>
+      <span><a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart — Glow &amp; Bloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <style>
+    .cart-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; }
+    .cart-item { display: grid; grid-template-columns: 100px 1fr auto; gap: 20px; align-items: center;
+      padding: 20px; background: var(--white); border-radius: var(--radius); border: 1px solid var(--line); margin-bottom: 14px; }
+    .cart-item img { width: 100px; height: 100px; border-radius: 10px; object-fit: cover; background: var(--pink-50); }
+    .cart-item-name { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; margin-bottom: 6px; }
+    .cart-item-price { color: var(--pink-600); font-weight: 600; margin-bottom: 10px; }
+    .cart-summary { background: var(--white); padding: 28px; border-radius: var(--radius); border: 1px solid var(--line); position: sticky; top: 100px; }
+    .summary-row { display: flex; justify-content: space-between; padding: 10px 0; font-size: 0.95rem; }
+    .summary-row.total { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 8px; font-weight: 600; font-size: 1.1rem; }
+    .qty-ctrl { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+    .qty-ctrl button { width: 32px; height: 32px; font-size: 1rem; }
+    .qty-ctrl span { display: inline-grid; place-items: center; width: 40px; font-size: 0.95rem; }
+    .remove-btn { color: var(--danger); font-size: 0.85rem; }
+    @media (max-width: 800px) {
+      .cart-layout { grid-template-columns: 1fr; }
+      .cart-summary { position: static; }
+      .cart-item { grid-template-columns: 70px 1fr; }
+      .cart-item img { width: 70px; height: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">Glow &amp; <span>Bloom</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="track-order.html">Track Order</a></li>
+    </ul>
+    <div class="nav-icons">
+      <a href="cart.html" class="nav-icon" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <button class="hamburger" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="section-sm" style="background:linear-gradient(180deg,var(--pink-50),var(--cream));">
+  <div class="container" style="text-align:center;">
+    <h1>Your Cart</h1>
+    <p>Review your items before checkout.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:32px;">
+  <div class="container">
+    <div class="cart-layout">
+      <div id="cartItemsWrap"></div>
+      <div class="cart-summary" id="cartSummary"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© <span id="year"></span> Glow &amp; Bloom. All rights reserved.</span>
+      <span><a href="privacy-policy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  let deliveryCharges = { PKR: 250, USD: 5, SAR: 20 };
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    try {
+      const s = await apiFetch('/api/settings');
+      deliveryCharges.PKR = Number(s.delivery_pkr ?? 250);
+      deliveryCharges.USD = Number(s.delivery_usd ?? 5);
+      deliveryCharges.SAR = Number(s.delivery_sar ?? 20);
+    } catch {}
+    renderCart();
+  });
+  document.addEventListener('cart:change', renderCart);
+
+  function renderCart() {
+    const cart = getCart();
+    const wrap = document.getElementById('cartItemsWrap');
+    const summary = document.getElementById('cartSummary');
+
+    if (!cart.length) {
+      wrap.innerHTML = `<div class="empty-state">
+        <h3>Your cart is empty</h3>
+        <p>Add some skincare favourites to get started.</p>
+        <a href="products.html" class="btn btn-primary" style="margin-top:20px;">Start Shopping</a>
+      </div>`;
+      summary.innerHTML = '';
+      return;
+    }
+
+    wrap.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <img src="${esc(item.image || 'images/placeholder.svg')}" alt="${esc(item.name)}" onerror="this.onerror=null;this.src='images/placeholder.svg'" />
+        <div>
+          <div class="cart-item-name">${esc(item.name)}</div>
+          <div class="cart-item-price">${formatPrice(item.price, item.currency)}</div>
+          <div class="qty-ctrl">
+            <button onclick="updateQty('${item.product_id}', ${item.quantity - 1})">−</button>
+            <span>${item.quantity}</span>
+            <button onclick="updateQty('${item.product_id}', ${item.quantity + 1})">+</button>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-weight:600;margin-bottom:10px;">${formatPrice(item.price * item.quantity, item.currency)}</div>
+          <button class="remove-btn" onclick="removeFromCart('${item.product_id}')">Remove</button>
+        </div>
+      </div>
+    `).join('');
+
+    // Group by currency
+    const subtotal = { PKR: 0, USD: 0, SAR: 0 };
+    cart.forEach(i => { subtotal[i.currency] = (subtotal[i.currency] || 0) + i.price * i.quantity; });
+
+    const rows = [];
+    let totalRows = [];
+    ['PKR', 'USD', 'SAR'].forEach(cur => {
+      if (subtotal[cur] > 0) {
+        const del = deliveryCharges[cur] || 0;
+        rows.push(`<div class="summary-row"><span>Subtotal (${cur})</span><span>${formatPrice(subtotal[cur], cur)}</span></div>`);
+        rows.push(`<div class="summary-row"><span>Delivery (${cur})</span><span>${formatPrice(del, cur)}</span></div>`);
+        totalRows.push(`<div class="summary-row total"><span>Total (${cur})</span><span>${formatPrice(subtotal[cur] + del, cur)}</span></div>`);
+      }
+    });
+
+    summary.innerHTML = `
+      <h3 style="margin-bottom:20px;">Order Summary</h3>
+      ${rows.join('')}
+      ${totalRows.join('')}
+      <a href="checkout.html" class="btn btn-primary btn-block" style="margin-top:24px;">Proceed to Checkout</a>
+      <a href="products.html" class="btn btn-ghost btn-block" style="margin-top:12px;">Continue Shopping</a>
+    `;
+  }
+</script>
+</body>
+</html>
