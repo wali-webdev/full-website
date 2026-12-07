@@ -72,7 +72,11 @@ app.use("/api/newsletter", strictLimiter);
 
 // ---------- Health check ----------
 app.get("/", (req, res) => {
-  res.sendFile(path.join(frontendDirectory, "index.html"));
+  res.json({
+    status: "ok",
+    service: "Glow & Bloom API",
+    time: new Date().toISOString(),
+  });
 });
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 
