@@ -3,7 +3,7 @@
    ============================================================ */
 
 if (requireAuth()) {
-  document.getElementById('sidebarSlot').outerHTML = renderSidebar('dashboard.html');
+  document.getElementById('sidebarSlot').outerHTML = renderSidebar('index.html');
   loadStats();
   loadCategoriesForQuickAdd();
 
