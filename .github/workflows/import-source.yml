@@ -1,0 +1,152 @@
+name: Import and prepare uploaded website
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-source.yml"
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout destination repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download the exact uploaded project source
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 "https://github.com/ayaxmalik/gloworo/archive/d763134ef62539cdaacdffc8790c36482d114613.zip" -o /tmp/uploaded-website.zip
+          mkdir -p /tmp/uploaded-website
+          unzip -q /tmp/uploaded-website.zip -d /tmp/uploaded-website
+          SRC="$(find /tmp/uploaded-website -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          test -n "$SRC"
+          rsync -a --exclude='.git' "$SRC/" ./
+      - name: Add Vercel entry point and deployment configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > package.json <<'EOF'
+          {
+            "name": "glow-bloom-store",
+            "version": "1.0.0",
+            "private": true,
+            "description": "Glow & Bloom full-stack storefront and admin panel",
+            "scripts": { "start": "node server.js" },
+            "engines": { "node": ">=20" },
+            "dependencies": {
+              "@supabase/supabase-js": "^2.45.0",
+              "cors": "^2.8.5",
+              "dotenv": "^16.4.5",
+              "express": "^4.19.2",
+              "express-rate-limit": "^7.4.0",
+              "multer": "^1.4.5-lts.1"
+            }
+          }
+          EOF
+          cat > server.js <<'EOF'
+          // Vercel entry point for the Express app.
+          module.exports = require("./backend/server");
+          EOF
+          cat > vercel.json <<'EOF'
+          {
+            "version": 2,
+            "builds": [
+              {
+                "src": "server.js",
+                "use": "@vercel/node",
+                "config": {
+                  "includeFiles": "{backend/**,frontend/**,admin/**}"
+                }
+              }
+            ],
+            "routes": [
+              { "src": "/(.*)", "dest": "server.js" }
+            ]
+          }
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("backend/server.js")
+          s = p.read_text()
+          old = '''app.get("/", (req, res) => {
+            res.json({
+              status: "ok",
+              service: "Glow & Bloom API",
+              time: new Date().toISOString(),
+            });
+          });'''
+          new = '''app.get("/", (req, res) => {
+            res.sendFile(path.join(frontendDirectory, "index.html"));
+          });'''
+          if old not in s:
+              raise SystemExit("Expected root route was not found; refusing unsafe automatic patch")
+          p.write_text(s.replace(old, new))
+          p = Path("backend/config/supabase.js")
+          s = p.read_text()
+          old = '''const serviceKey  = process.env.SUPABASE_SERVICE_ROLE_KEY;
+          const anonKey     = process.env.SUPABASE_ANON_KEY;
+
+          if (!supabaseUrl || !serviceKey || !anonKey) {
+            console.error('❌ Missing Supabase env vars. Check .env');
+            process.exit(1);
+          }
+
+          // Service-role client — bypasses RLS. Use ONLY on trusted server.
+          const supabaseAdmin = createClient(supabaseUrl, serviceKey, {
+            auth: { autoRefreshToken: false, persistSession: false }
+          });'''
+          new = '''const serviceKey  = process.env.SUPABASE_SERVICE_ROLE_KEY;
+          const anonKey     = process.env.SUPABASE_ANON_KEY;
+
+          if (!supabaseUrl || !anonKey) {
+            throw new Error('Missing SUPABASE_URL or SUPABASE_ANON_KEY environment variable.');
+          }
+
+          // Restricted fallback keeps the storefront bootable; privileged actions need the service key.
+          const supabaseAdmin = createClient(supabaseUrl, serviceKey || anonKey, {
+            auth: { autoRefreshToken: false, persistSession: false }
+          });
+          if (!serviceKey) {
+            console.warn('SUPABASE_SERVICE_ROLE_KEY is not configured; privileged API actions are unavailable.');
+          }'''
+          if old not in s:
+              raise SystemExit("Expected Supabase config block was not found; refusing unsafe automatic patch")
+          p.write_text(s.replace(old, new))
+          PY
+          cat > backend/.env.example <<'EOF'
+          SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+          SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
+          SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_SECRET
+          PORT=5000
+          EOF
+          cat > README.md <<'EOF'
+          # Glow & Bloom — Full Website
+          
+          Full-stack storefront and admin panel built with HTML, CSS, vanilla JavaScript, Node.js, Express, and Supabase.
+          
+          ## Deploy
+          
+          Deploy the repository root on Vercel. The root server.js entry point loads backend/server.js; vercel.json includes the backend, storefront, and admin files in the serverless function.
+          
+          Configure these Vercel environment variables for Production, Preview, and Development:
+          
+          - SUPABASE_URL
+          - SUPABASE_ANON_KEY
+          - SUPABASE_SERVICE_ROLE_KEY (Sensitive; server-side only)
+          
+          The storefront is /, the admin panel is /admin/, and the health endpoint is /api/health.
+          
+          Apply database/schema.sql, database/rls_policies.sql, and database/storage_setup.sql to the Supabase project in that order. Create the first admin user in Supabase Auth and add its UUID to public.profiles. Do not commit .env files or service-role secrets.
+          EOF
+      - name: Commit imported website to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "deploy: import full Glow and Bloom website"
+          git push origin HEAD:main
