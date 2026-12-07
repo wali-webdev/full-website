@@ -26,11 +26,9 @@
       </form>
     </div>
   </div>
-
   <script src="js/auth.js"></script>
   <script>
-    if (getToken()) location.href = 'dashboard.html';
-
+    if (getToken()) location.href = 'index.html';
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const form = e.target;
@@ -39,21 +37,17 @@
       err.style.display = 'none';
       btn.disabled = true;
       btn.innerHTML = '<span class="spinner" style="border-top-color:#fff;"></span> Signing in...';
-
       try {
         const res = await fetch(API_BASE_URL + '/api/auth/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email: form.email.value.trim(),
-            password: form.password.value
-          })
+          body: JSON.stringify({ email: form.email.value.trim(), password: form.password.value })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Login failed');
         localStorage.setItem('gb_admin_token', data.access_token);
         localStorage.setItem('gb_admin_user', JSON.stringify(data.user));
-        location.href = 'dashboard.html';
+        location.href = 'index.html';
       } catch (ex) {
         err.textContent = ex.message;
         err.style.display = 'block';
