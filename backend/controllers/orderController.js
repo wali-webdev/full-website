@@ -62,6 +62,10 @@ exports.create = asyncHandler(async (req, res) => {
   if (pErr) { const e = new Error(pErr.message); e.status = 500; throw e; }
 
   const productMap = Object.fromEntries((products || []).map(p => [p.id, p]));
+  const hasSaudiCurrencyProduct = (products || []).some(p => String(p.currency || '').toUpperCase() === 'SAR');
+  if (hasSaudiCurrencyProduct && payment_method !== 'bank_transfer') {
+    return res.status(400).json({ error: 'Orders priced in SAR require bank transfer.' });
+  }
   for (const item of cleanItems) {
     const p = productMap[item.product_id];
     if (!p || !p.is_published) {
