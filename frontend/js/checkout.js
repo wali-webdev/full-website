@@ -5,6 +5,7 @@
 let selectedMethod = 'cod';
 let receiptFile = null;
 let storeSettings = null;
+let saudiBankTransferOnly = false;
 
 document.addEventListener('DOMContentLoaded', async () => {
   const cart = getCart();
@@ -14,12 +15,27 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  saudiBankTransferOnly = cart.some(item => String(item.currency || '').toUpperCase() === 'SAR');
   await loadSettings();
   renderSummary();
+
+  // Saudi orders must use bank transfer only.
+  const codOption = document.getElementById('codPaymentOption');
+  if (saudiBankTransferOnly) {
+    selectedMethod = 'bank_transfer';
+    if (codOption) codOption.style.display = 'none';
+    document.getElementById('bankTransferPaymentOption')?.classList.add('active');
+    document.getElementById('bankDetails').style.display = 'block';
+  } else {
+    selectedMethod = 'cod';
+    document.querySelector('[data-method="cod"]')?.classList.add('active');
+    document.getElementById('bankDetails').style.display = 'none';
+  }
 
   // Payment method switch
   document.querySelectorAll('.pay-method').forEach(el => {
     el.addEventListener('click', () => {
+      if (saudiBankTransferOnly && el.dataset.method !== 'bank_transfer') return;
       document.querySelectorAll('.pay-method').forEach(x => x.classList.remove('active'));
       el.classList.add('active');
       selectedMethod = el.dataset.method;
