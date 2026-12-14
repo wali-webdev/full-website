@@ -41,3 +41,5 @@
   .product-card .btn { padding: 10px 16px; font-size: 0.8rem; }
   .wa-float { width: 48px; height: 48px; bottom: 16px; right: 16px; }
 }
+@media(max-width:768px){.announcement-bar{gap:7px;flex-wrap:wrap;padding:8px 12px;font-size:.61rem}.nav{min-height:66px}.brand{font-size:1.55rem}.hero{padding:66px 0 78px}.hero-grid{gap:34px}.hero-image{border-radius:42% 42% 14px 14px}.hero-highlights{gap:9px 15px}.section{padding:66px 0}}
+@media(max-width:480px){.announcement-bar>span:first-child{display:none}.hero h1{font-size:clamp(2.65rem,12vw,3.5rem)}.hero-image-label{top:15px;font-size:.9rem;padding:8px 12px}.hero-highlights{display:grid;gap:7px}}
