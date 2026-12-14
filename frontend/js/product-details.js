@@ -108,7 +108,7 @@ function renderProduct(p) {
 
         <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
           <span class="badge ${out ? 'badge-cancelled' : 'badge-delivered'}">${out ? 'Out of Stock' : `${p.stock} in stock`}</span>
-          <span style="font-size:0.85rem;color:var(--ink-soft);">Ships within 24–48 hours</span>
+          <span style="font-size:0.85rem;color:var(--ink-soft);">Free delivery in Saudi Arabia · 3–6 days</span>
         </div>
 
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;">
