@@ -86,14 +86,14 @@
 <script src="js/main.js"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-  let deliveryCharges = { PKR: 250, USD: 5, SAR: 20 };
+  let deliveryCharges = { PKR: 250, USD: 5, SAR: 0 };
 
   document.addEventListener('DOMContentLoaded', async () => {
     try {
       const s = await apiFetch('/api/settings');
       deliveryCharges.PKR = Number(s.delivery_pkr ?? 250);
       deliveryCharges.USD = Number(s.delivery_usd ?? 5);
-      deliveryCharges.SAR = Number(s.delivery_sar ?? 20);
+      deliveryCharges.SAR = 0;
     } catch {}
     renderCart();
   });
