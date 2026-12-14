@@ -70,8 +70,11 @@ function updateProductSeo(p) {
         : "https://schema.org/OutOfStock"
     }
   };
+  const isDemoProduct = /^demo\\b/i.test(String(p.name || "").trim());
+  setMeta('meta[name="robots"]', 'content', isDemoProduct ? 'noindex, nofollow' : 'index, follow');
+
   const schemaElement = document.getElementById('productStructuredData');
-  if (schemaElement) schemaElement.textContent = JSON.stringify(structuredData);
+  if (schemaElement) schemaElement.textContent = isDemoProduct ? '' : JSON.stringify(structuredData);
 }
 
 function renderProduct(p) {
