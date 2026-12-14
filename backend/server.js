@@ -10,6 +10,7 @@ const categoryRoutes = require("./routes/categoryRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 const settingsRoutes = require("./routes/settingsRoutes");
+const { supabaseAdmin } = require("./config/supabase");
 const newsletterRoutes = require("./routes/newsletterRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
@@ -49,6 +50,52 @@ app.use((req, res, next) => {
 // ---------- Body parsing ----------
 app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: true }));
+
+// Dynamic XML sitemap: include published products, but exclude clearly labelled demo items.
+app.get("/sitemap.xml", async (req, res, next) => {
+  try {
+    const { data: products, error } = await supabaseAdmin
+      .from("products")
+      .select("id, name, created_at")
+      .eq("is_published", true)
+      .not("name", "ilike", "DEMO%")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const siteUrl = "https://glow-bloom-store.vercel.app";
+    const xmlEscape = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
+    })[char]);
+
+    const staticUrls = [
+      siteUrl + "/",
+      siteUrl + "/products.html",
+      siteUrl + "/about.html",
+      siteUrl + "/contact.html",
+      siteUrl + "/privacy-policy.html",
+      siteUrl + "/terms.html"
+    ];
+
+    const urls = staticUrls.map((url) => `  <url><loc>${xmlEscape(url)}</loc></url>`);
+    for (const product of products || []) {
+      const url = siteUrl + "/product-details.html?id=" + encodeURIComponent(product.id);
+      const lastmod = product.created_at
+        ? new Date(product.created_at).toISOString().slice(0, 10)
+        : "";
+      urls.push(`  <url><loc>${xmlEscape(url)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`);
+    }
+
+    res.type("application/xml").send(
+      '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      urls.join("\n") +
+      "\n</urlset>"
+    );
+  } catch (error) {
+    next(error);
+  }
+});
 
 // Serve the storefront and admin from this app so their API calls are same-origin.
 app.use(express.static(frontendDirectory));
