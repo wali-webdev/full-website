@@ -18,7 +18,64 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 });
 
+function updateProductSeo(p) {
+  const title = `${p.name} | Glow & Bloom`;
+  const description = String(p.description || `Explore ${p.name} at Glow & Bloom.`).replace(/\s+/g, ' ').trim().slice(0, 160);
+  const canonical = `${location.origin}${location.pathname}?id=${encodeURIComponent(p.id)}`;
+  document.title = title;
+
+  const setMeta = (selector, attribute, value) => {
+    let element = document.head.querySelector(selector);
+    if (!element) {
+      element = document.createElement('meta');
+      const propertyMatch = selector.match(/property="([^"]+)"/);
+      const nameMatch = selector.match(/name="([^"]+)"/);
+      if (propertyMatch) element.setAttribute('property', propertyMatch[1]);
+      else if (nameMatch) element.setAttribute('name', nameMatch[1]);
+      document.head.appendChild(element);
+    }
+    element.setAttribute(attribute, value);
+  };
+
+  setMeta('meta[name="description"]', 'content', description);
+  setMeta('meta[property="og:title"]', 'content', title);
+  setMeta('meta[property="og:description"]', 'content', description);
+  setMeta('meta[property="og:url"]', 'content', canonical);
+
+  let canonicalLink = document.head.querySelector('link[rel="canonical"]');
+  if (!canonicalLink) {
+    canonicalLink = document.createElement('link');
+    canonicalLink.rel = 'canonical';
+    document.head.appendChild(canonicalLink);
+  }
+  canonicalLink.href = canonical;
+
+  const image = p.product_images?.[0]?.image_url;
+  if (image) setMeta('meta[property="og:image"]', 'content', image);
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": p.name,
+    "description": description,
+    "sku": String(p.id),
+    ...(image ? { "image": [image] } : {}),
+    "offers": {
+      "@type": "Offer",
+      "url": canonical,
+      "price": String(p.price),
+      "priceCurrency": String(p.currency || "PKR").toUpperCase(),
+      "availability": Number(p.stock) > 0
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock"
+    }
+  };
+  const schemaElement = document.getElementById('productStructuredData');
+  if (schemaElement) schemaElement.textContent = JSON.stringify(structuredData);
+}
+
 function renderProduct(p) {
+  updateProductSeo(p);
   const wrap = document.getElementById('productWrap');
   const images = (p.product_images || []).slice().sort((a, b) => a.sort_order - b.sort_order);
   const mainImg = images[0]?.image_url || 'images/placeholder.svg';
