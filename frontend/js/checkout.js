@@ -96,7 +96,7 @@ function renderSummary() {
   const del = {
     PKR: Number(storeSettings?.delivery_pkr ?? 250),
     USD: Number(storeSettings?.delivery_usd ?? 5),
-    SAR: Number(storeSettings?.delivery_sar ?? 20)
+    SAR: 0
   };
 
   let rows = '';
